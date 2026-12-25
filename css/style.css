@@ -542,7 +542,6 @@ input:checked + .slider:before {
   font-size:14px;
   max-width: 100px;
   overflow: auto;
-  min-width: 72px;
 }
 
 /* ===== Frozen header row (Excel-style) ===== */
