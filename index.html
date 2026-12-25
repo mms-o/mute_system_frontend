@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mute ERP - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <h1>Mute ERP</h1>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="errorMessage"></p>
+    </div>
+    <div id="loadingdiv" style=" display:none;position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(255,255,255,0.9); padding:2000000px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); z-index:1000;">
+      <h3 id="loadingText">Loading...</h3>
+      </div>
+
+    <script src="js/auth.js"></script>
+</body>
+<script>
+    const loading = document.getElementById('loadingdiv');
+function loadingBox(x){
+    if(x===1){
+        loading.style.display = 'block';
+    }else if(x===0){
+        loading.style.display = 'none';
+    }
+}
+</script>
+</html>

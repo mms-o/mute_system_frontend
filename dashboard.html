@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Mute ERP - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+   <!-- Topbar + Sidebar injected here -->
+  <header id="topbar"></header>
+  <aside id="sidebar"></aside>
+  
+  <h1 style="color:red;text-align: center;">UNDER DEVELOPMENT!</h1>
+    <!-- Main content -->
+    <main class="content" style="display: none;">
+      <section class="page-head">
+        <h1>Welcome back 👋</h1>
+        <p class="muted">Here’s a quick overview of what’s happening.</p>
+      </section>
+
+      <!-- Stats cards -->
+      <section class="grid grid-4">
+        <div class="card stat-card">
+          <div class="stat-label">Clients</div>
+          <div class="stat-value" id="statClients">—</div>
+          <div class="stat-foot muted">Total clients</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">Projects</div>
+          <div class="stat-value" id="statProjects">—</div>
+          <div class="stat-foot muted">Active projects</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value" id="statRevenue">—</div>
+          <div class="stat-foot muted">This month</div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">Profit</div>
+          <div class="stat-value" id="statProfit">—</div>
+          <div class="stat-foot muted">This month</div>
+        </div>
+      </section>
+
+      <!-- Two columns -->
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Recent Activity</h2>
+            <span class="muted small">Last 7 days</span>
+          </div>
+
+          <ul class="list" id="activityList">
+            <li class="list-item muted">Loading activity...</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Next Follow-ups</h2>
+            <span class="muted small">Upcoming</span>
+          </div>
+
+          <ul class="list" id="followupsList">
+            <li class="list-item muted">Loading follow-ups...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Quick actions -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Quick Actions</h2>
+          <span class="muted small">Based on your permissions</span>
+        </div>
+
+        <div class="actions" id="quickActions">
+          <!-- JS will hide/show based on permissions -->
+          <a class="action-btn" href="clients.html">➕ Add Client</a>
+          <a class="action-btn" href="projects.html">➕ Add Project</a>
+          <a class="action-btn" href="payroll.html">🧾 Run Payroll</a>
+          <a class="action-btn" href="reports.html">📤 Export Report</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Overlay for mobile -->
+  <div class="overlay" id="overlay"></div>
+  <script src="js/api.js"></script>
+<script src="js/structure.js"></script>
+  <script>
+    initLayout("Dashboard");
+  </script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

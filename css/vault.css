@@ -1,0 +1,253 @@
+/* ============================================================
+   vault.css — Finance Dashboard Styles
+   ============================================================ */
+
+/* ---- Layout wrapper ---- */
+.moneyC {
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  margin-left: 7px;
+}
+
+/* ---- Stat card ---- */
+.cHolder {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border: 1px solid #f0f0f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cHolder:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.11), 0 2px 6px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+
+.block_section{
+     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, auto));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Subtle accent stripe at top of each card */
+.cHolder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4f8ef7, #6fc3df);
+  border-radius: 16px 16px 0 0;
+}
+
+/* ---- Card headings ---- */
+.cHolder h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a9bb0;
+  line-height: 1.3;
+}
+
+/* ---- Money value block ---- */
+.mHolder {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a2535;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  word-break: break-all;
+  min-height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Loading state */
+.mHolder:empty::after,
+.mHolder:not(:empty) {
+  transition: color 0.3s ease;
+}
+
+.mHolder[innerText="Loading..."],
+.mHolder {
+  color: #1a2535;
+}
+
+/* ---- Per-card accent colors ---- */
+
+/* Balance — blue */
+#balanceValuec::before {
+  background: linear-gradient(90deg, #3fd8f3, #88b8ff);
+}
+#balanceValuec .mHolder,
+#balanceValue {
+  color: #1fc9bb;
+}
+
+/* Balance — blue */
+#investorValuec::before {
+  background: linear-gradient(90deg, #f3f03f, #fffd88);
+}
+#investorValuec .mHolder,
+#investorValue {
+  color: #c9c61f;
+}
+
+/* profit — green */
+#profitValuec::before {
+  background: linear-gradient(90deg, #00da00, #aaff88);
+}
+#profitValuec .mHolder,
+#profitValue {
+  color: #26be00;
+}
+
+/* Remaining — green *//*
+#remainingValuec::before {
+  background: linear-gradient(90deg, #22c55e, #6ee7b7);
+}
+#remainingValuec .mHolder,
+#remainingValue {
+  color: #16a34a;
+}*/
+
+/* Combined — indigo */
+#combinedValuec::before {
+  background: linear-gradient(90deg, #7c3aed, #a78bfa);
+}
+#combinedValuec .mHolder,
+#combinedValue {
+  color: #6d28d9;
+}
+
+/* Revenue — teal */
+#revenueValuec::before {
+  background: linear-gradient(90deg, #0891b2, #67e8f9);
+}
+#revenueValuec .mHolder,
+#revenueValue {
+  color: #0e7490;
+}
+
+/* Cost — red/rose */
+#costValuec::before {
+  background: linear-gradient(90deg, #e11d48, #fda4af);
+}
+#costValuec .mHolder,
+#costValue {
+  color: #be123c;
+}
+
+/* Last Month Balance — amber */
+#lMonthValuec::before {
+  background: linear-gradient(90deg, #d97706, #fcd34d);
+}
+#lMonthValuec .mHolder,
+#lMonthValue {
+  color: #b45309;
+}
+
+/* ---- Error / failed state ---- */
+.mHolder:not(:empty) {
+  color: inherit;
+}
+
+/* When text is "Failed to load" */
+.mHolder:-moz-any(
+  #balanceValue,
+  #remainingValue,
+  #combinedValue,
+  #revenueValue,
+  #costValue,
+  #lMonthValue
+) {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Simpler cross-browser fallback for failed/loading text */
+.cHolder .mHolder {
+  transition: font-size 0.2s ease;
+}
+
+
+.vault_charts{
+  display: flex;
+    gap: 5px;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .moneyC {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    padding: 24px 18px;
+  }
+
+  .mHolder {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .moneyC {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 18px 14px;
+  }
+
+  .cHolder {
+    padding: 20px 18px 18px;
+  }
+
+  .cHolder h3 {
+    font-size: 10px;
+  }
+
+  .mHolder {
+    font-size: 22px;
+    min-height: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .moneyC {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .cHolder {
+    padding: 18px 16px 16px;
+    border-radius: 12px;
+  }
+
+  .mHolder {
+    font-size: 28px;
+  }
+}
+
+/* ---- Page body baseline (if no global reset exists) ---- */
+body {
+  background: #f4f7fb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #1a2535;
+}

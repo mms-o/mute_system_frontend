@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Mute ERP - Employees</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- Topbar + Sidebar injected here -->
+  <header id="topbar"></header>
+  <aside id="sidebar"></aside>
+<div id="loadingdiv" style=" display:none;position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(255,255,255,0.9); padding:2000000px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); z-index:1000;">
+      <h3 id="loadingText">Loading...</h3>
+      </div>
+
+  <div id="app"></div>
+  <div id="page-content"></div>
+<!-- Overlay for mobile -->
+  <div class="overlay" id="overlay"></div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="js/api.js"></script>
+  <script src="js/structure.js"></script>
+  <script>
+    initLayout("Employees");
+  </script>
+  <script src="js/users.js"></script>
+</body>
+</html>
