@@ -16,7 +16,7 @@ async function apiFetch(path, options = {}) {
   
   if(path==="/me"){return { ok: true, status: 200 };}
 
-  const res = await fetch(`mutesystembackend-production.up.railway.app${path}`, {
+  const res = await fetch(`https://mutesystembackend-production.up.railway.app${path}`, {
     ...options,
     headers,
   });
@@ -43,7 +43,7 @@ async function imgUpload(path, options = {}) {
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const res = await fetch(`mutesystembackend-production.up.railway.app${path}`, {
+  const res = await fetch(`https://mutesystembackend-production.up.railway.app${path}`, {
     ...options,
     headers,
   });
