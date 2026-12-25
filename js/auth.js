@@ -7,7 +7,7 @@ form.addEventListener("submit", async function(e) {
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
-    const response = await fetch("http://localhost:5000/auth/login", {
+    const response = await fetch("mutesystembackend-production.up.railway.app/auth/login", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
