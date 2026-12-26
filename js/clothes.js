@@ -2,7 +2,7 @@
 
 // ── 1. Column metadata ────────────────────────────────────────────────────────
 const COLUMN_META = {
-  id:          { label:"ID",           filterType:"number", formable:false },
+  id:          { label:"كود",           filterType:"number", formable:false },
   name:        { label:"الاسم",         type:"text",     filterType:"text", formable:true, required:true },
   category:    { label:"النوع",         type:"text",     filterType:"text", formable:true, required:true },
   color:       { label:"اللون",         type:"text",     filterType:"text", formable:true, required:true },
