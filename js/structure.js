@@ -1,11 +1,11 @@
 // js/structure.js
 
 const NAV_ITEMS = [
-  { name: "Dashboard", icon: "🏠", link: "dashboard.html" },
-  { id:"clothes",name: "ملابس", icon:"👕", link: "clothes.html"},
-  { id:"orders",name: "طلبات", icon:"📃", link: "orders.html"},
-  { id:"orders",name: "عناصر الطلب", icon:"📃", link: "order_items.html"},
-  { id:"users",name: "Employees", icon: "🚹", link: "users.html" },
+  { name: "Dashboard", icon: ">", link: "dashboard.html" },
+  { id:"clothes",name: "ملابس", icon:">", link: "clothes.html"},
+  { id:"orders",name: "طلبات", icon:">", link: "orders.html"},
+  { id:"orders",name: "عناصر الطلب", icon:">", link: "order_items.html"},
+  { id:"users",name: "Employees", icon: ">", link: "users.html" },
 ];
 
 let visible_navs=[];
