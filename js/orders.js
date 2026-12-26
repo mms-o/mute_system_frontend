@@ -306,8 +306,10 @@ function renderCatalogOrderUI() {
   if (!root) return;
 
   const categoryOptions = catalogCategories.map(c =>
-    `<option value="${text(c)}" ${String(c) === String(activeCategory) ? "مختار" : ""}>${text(c)}</option>`
-  ).join("");
+  `<option value="${text(c)}" ${String(c) === String(activeCategory) ? "selected" : ""}>
+    ${text(c)}
+  </option>`
+).join("");
 
   const products = catalogClothes.filter(c => String(c.category) === String(activeCategory));
   const productsHtml = products.length ? products.map(cloth => {
